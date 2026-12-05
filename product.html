@@ -1,42 +1,40 @@
 <!DOCTYPE html>
-<!-- install google tag manager  -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4PWTK9C"></script>
-
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Product</title>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4PWTK9C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
 </head>
 
-<form id="form">
-  <h1 id="product-name">Super Widget</h1>
-  <span id="product-price">19.99</span>
-  <button>Buy</button>
-</form>
+<body>
+  <form id="form">
+    <h1 id="product-name">Super Widget</h1>
+    <span id="product-price">19.99</span>
+    <button>Buy</button>
+  </form>
 
-<script>
-  // gtm layer
-  window.dataLayer = window.dataLayer || [];
-  dataLayer.push({
-    product_name: document.getElementById('product-name').textContent,
-    product_price: document.getElementById('product-price').textContent
-  });
-
-  // on button click
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-      window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-    const gtm = google_tag_manager['GTM-N4PWTK9C'].dataLayer;
-    const res = await fetch('https://httpbin.org/post', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        product_name: gtm.get('product_name'),
-        product_price: gtm.get('product_price')
-      })
+  <script>
+    dataLayer.push({
+      product_name: document.getElementById('product-name').textContent,
+      product_price: document.getElementById('product-price').textContent
     });
-    console.log((res.json()).json);
-  };
-</script>
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const gtm = google_tag_manager['GTM-N4PWTK9C'].dataLayer;
+      const res = await fetch('https://httpbin.org/post', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          product_name: gtm.get('product_name'),
+          product_price: gtm.get('product_price')
+        })
+      });
+      console.log((await res.json()).json);
+    };
+  </script>
+</body>
+</html>
