@@ -1,11 +1,6 @@
 <!DOCTYPE html>
 <!-- install google tag manager  -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4PWTK9C"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 
 <html lang="en">
 <head>
@@ -30,6 +25,9 @@
   // on button click
   form.onsubmit = async (e) => {
     e.preventDefault();
+      window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
     const gtm = google_tag_manager['GTM-N4PWTK9C'].dataLayer;
     const res = await fetch('https://httpbin.org/post', {
       method: 'POST',
